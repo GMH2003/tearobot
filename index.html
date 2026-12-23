@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>茶语 · 茶小灵 | 茶文化智能对话</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-leaf a">茶</span>
+    <span class="ambient-leaf b">茗</span>
+  </div>
+  <aside class="ambient-copy" aria-hidden="true">
+    <h1>茶语</h1>
+    <div class="sub">一芽一叶 · 一席一话</div>
+    <div class="desc">与茶小灵对坐，聊六大茶性、冲泡分寸、茶席礼数，<br>也聊那些藏在盏里的诗词与旧时光。</div>
+    <div class="seal">茶</div>
+  </aside>
+
+  <div class="phone" id="app">
+    <!-- 状态栏 -->
+    <div class="status-bar">
+      <span id="clock">23:12</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 16 12"><rect x="0" y="8" width="2.5" height="4" rx=".5"/><rect x="4" y="5.5" width="2.5" height="6.5" rx=".5"/><rect x="8" y="3" width="2.5" height="9" rx=".5"/><rect x="12" y="0" width="2.5" height="12" rx=".5"/></svg>
+        <svg viewBox="0 0 16 12"><path d="M1 4.2a10 10 0 0 1 14 0M3.5 6.8a6.5 6.5 0 0 1 9 0M6 9.3a3 3 0 0 1 4 0"/><circle cx="8" cy="11" r="1"/></svg>
+        <span class="battery"><i></i></span>
+      </div>
+    </div>
+
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <button class="avatar-btn" id="btn-toggle-stage" title="展开 / 收起茶小灵">
+        <img src="assets/mascot.png" alt="茶小灵">
+        <span class="avatar-dot"></span>
+      </button>
+      <div class="topbar-title">
+        <h2>茶小灵 <span class="badge">茶事智能体</span></h2>
+        <p id="status-line">在线 · 今日宜饮一盏好茶</p>
+      </div>
+      <button class="icon-btn" id="btn-new-chat" title="开启新对话">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><path d="M20 11a8 8 0 1 0-2.3 6.3"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-quick-atlas" title="茶典图鉴">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+      </button>
+    </header>
+
+    <!-- 对话页 -->
+    <main class="screen" id="screen-chat">
+      <section class="mascot-stage" id="mascot-stage">
+        <div class="stage-halo"></div>
+        <span class="stage-leaf l1">❧</span>
+        <span class="stage-leaf l2">❧</span>
+        <span class="stage-leaf l3">✦</span>
+        <div class="stage-topbar">
+          <div class="bond-badge" id="bond-badge" title="与茶小灵的茶缘">
+            <span id="bond-label">茶缘 · 初识</span>
+            <i class="bond-track"><b id="bond-fill"></b></i>
+          </div>
+          <button class="sound-btn" id="btn-sound" title="开关互动音效" aria-label="开关互动音效">
+            <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+        </div>
+        <div class="mascot-wrap" id="mascot-wrap" role="button" tabindex="0" aria-label="点击或抚摸茶小灵，与它互动">
+          <svg id="mascot-img" class="mascot-img" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="可动茶文化吉祥物茶小灵">
+            <defs>
+              <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f2aa"/><stop offset=".55" stop-color="#a7db7a"/><stop offset="1" stop-color="#7cbf60"/></linearGradient>
+              <linearGradient id="gHair" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ccef9f"/><stop offset=".45" stop-color="#9cd47d"/><stop offset="1" stop-color="#6db062"/></linearGradient>
+              <radialGradient id="gFace" cx=".45" cy=".34" r=".72"><stop offset="0" stop-color="#dcf4d6"/><stop offset=".58" stop-color="#bae5b6"/><stop offset="1" stop-color="#96d09a"/></radialGradient>
+              <linearGradient id="gEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bce5a5"/><stop offset="1" stop-color="#79ba6f"/></linearGradient>
+              <radialGradient id="gEye" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ad7d49"/><stop offset=".55" stop-color="#704724"/><stop offset="1" stop-color="#3e2311"/></radialGradient>
+              <linearGradient id="gCoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2e5a8"/><stop offset="1" stop-color="#8ac67a"/></linearGradient>
+              <linearGradient id="gPants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d68e"/><stop offset="1" stop-color="#78b76c"/></linearGradient>
+              <linearGradient id="gApron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcf7e8"/><stop offset="1" stop-color="#efe3c6"/></linearGradient>
+              <linearGradient id="gCup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde7df"/></linearGradient>
+              <linearGradient id="gTea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c48a"/><stop offset="1" stop-color="#b78d4e"/></linearGradient>
+              <linearGradient id="gShoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#addc96"/><stop offset="1" stop-color="#7dbc6f"/></linearGradient>
+              <linearGradient id="gHand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#abe0a1"/><stop offset="1" stop-color="#76bc70"/></linearGradient>
+              <radialGradient id="gBlush"><stop offset="0" stop-color="#f3a08d" stop-opacity=".6"/><stop offset="1" stop-color="#f3a08d" stop-opacity="0"/></radialGradient>
+            </defs>
+
+            <ellipse id="c-shadow" cx="120" cy="228" rx="40" ry="4.5" fill="#3d6e54" opacity=".14"/>
+            <g id="c-all">
+              <!-- 双脚与灯笼裤 -->
+              <g id="c-legs">
+                <g id="c-leg-l">
+                  <path d="M90 176 C82 188 84 203 94 207 L113 207 C117 198 122 197 124 205 L124 176 Z" fill="url(#gPants)"/>
+                  <path d="M94 202 L112 202 L112 211 L95 211 Z" fill="#f5eedc"/>
+                  <path d="M91 209 C92 205 101 204 109 205 C115 206 117 211 115 219 C113 224 93 224 91 219 Z" fill="url(#gShoe)"/>
+                  <path d="M91 218 Q103 224 115 218 L115 221 Q103 226 91 221 Z" fill="#d8b88a"/>
+                  <g transform="translate(102,213)" fill="#fff7e2"><circle cx="0" cy="-3" r="1.8"/><circle cx="3" cy="0" r="1.8"/><circle cx="0" cy="3" r="1.8"/><circle cx="-3" cy="0" r="1.8"/><circle cx="0" cy="0" r="1.2" fill="#e6c17a"/></g>
+                </g>
+                <g id="c-leg-r">
+                  <path d="M150 176 C158 188 156 203 146 207 L127 207 C123 198 118 197 116 205 L116 176 Z" fill="url(#gPants)"/>
+                  <path d="M128 202 L146 202 L145 211 L128 211 Z" fill="#f5eedc"/>
+                  <path d="M149 209 C148 205 139 204 131 205 C125 206 123 211 125 219 C127 224 147 224 149 219 Z" fill="url(#gShoe)"/>
+                  <path d="M149 218 Q137 224 125 218 L125 221 Q137 226 149 221 Z" fill="#d8b88a"/>
+                  <g transform="translate(138,213)" fill="#fff7e2"><circle cx="0" cy="-3" r="1.8"/><circle cx="3" cy="0" r="1.8"/><circle cx="0" cy="3" r="1.8"/><circle cx="-3" cy="0" r="1.8"/><circle cx="0" cy="0" r="1.2" fill="#e6c17a"/></g>
+                </g>
+              </g>
+
+              <!-- 躯干：上衣 + 围裙 + 盘扣 -->
+              <g id="c-torso">
+                <path d="M101 122 C86 126 78 140 80 160 L83 178 C96 182 144 182 157 178 L160 160 C162 140 154 126 139 122 Z" fill="url(#gCoat)"/>
+                <path d="M99 126 L141 126 L149 190 C149 196 133 200 120 200 C107 200 91 196 91 190 Z" fill="url(#gApron)" stroke="#dfcda6" stroke-width="1"/>
+                <path d="M93 189 Q120 196 147 189" fill="none" stroke="#d2b783" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+                <path d="M99 130 L93 186 M141 130 L147 186" fill="none" stroke="#e2d1ad" stroke-width="1"/>
+                <!-- 围裙枝叶纹 -->
+                <g fill="none" stroke="#a8be86" stroke-width="1.1" stroke-linecap="round">
+                  <path d="M102 182 Q106 168 110 156"/>
+                  <path d="M106 173 Q99 170 99 165 Q105 165 107 170"/>
+                  <path d="M108 166 Q115 163 116 158 Q110 157 107 162"/>
+                  <path d="M103 179 Q96 178 95 173 Q101 173 104 176"/>
+                  <path d="M138 180 Q142 170 139 162"/>
+                  <path d="M140 172 Q146 170 147 165 Q141 165 139 169"/>
+                </g>
+                <g fill="#e3c58a"><circle cx="137" cy="160" r="2.2"/><circle cx="141" cy="159" r="1.6"/><circle cx="139" cy="164" r="1.6"/></g>
+                <!-- 立领与盘扣 -->
+                <path d="M104 121 Q120 129 136 121 L134 128 Q120 136 106 128 Z" fill="#f5eedb" stroke="#d9c8a4" stroke-width=".8"/>
+                <g stroke="#6fa864" stroke-width="1.6" fill="none" stroke-linecap="round">
+                  <path d="M108 129 Q114 134 120 130 Q126 134 132 129"/>
+                  <circle cx="120" cy="130" r="2.2" fill="#8cc47a"/>
+                </g>
+                <path d="M120 132 L120 138 M120 138 Q116 141 114 138 M120 138 Q124 141 126 138" stroke="#79b46b" stroke-width="1.3" fill="none"/>
+              </g>
+
+              <!-- 盖碗与茶汽 -->
+              <g id="c-cup">
+                <g id="c-steam" fill="none" stroke="#ffffff" stroke-linecap="round">
+                  <path class="s1" d="M110 138 C106 129 114 124 110 115"/>
+                  <path class="s2" d="M120 136 C116 126 124 120 120 109"/>
+                  <path class="s3" d="M130 138 C126 129 134 124 130 115"/>
+                </g>
+                <ellipse cx="120" cy="147" rx="22" ry="5" fill="url(#gCup)" stroke="#c9d6cc" stroke-width="1"/>
+                <ellipse cx="120" cy="146.5" rx="18" ry="3.2" fill="url(#gTea)"/>
+                <path d="M98 147 C98 160 106 169 120 169 C134 169 142 160 142 147 Z" fill="url(#gCup)" stroke="#c9d6cc" stroke-width="1"/>
+                <g fill="none" stroke="#8fb992" stroke-width="1.1" stroke-linecap="round">
+                  <path d="M107 155 Q120 163 133 155"/>
+                  <path d="M114 158 Q112 153 110 154"/>
+                  <path d="M126 158 Q128 153 130 154"/>
+                </g>
+                <g id="c-cup-lid">
+                  <path d="M102 143 Q120 132 138 143 Q120 148 102 143 Z" fill="#f9fbf8" stroke="#c9d6cc" stroke-width=".9"/>
+                  <ellipse cx="120" cy="136.5" rx="4.2" ry="2.3" fill="#e7efe8" stroke="#c9d6cc" stroke-width=".7"/>
+                </g>
+                <path id="c-pour-stream" d="M138 146 Q146 156 145 172" fill="none" stroke="url(#gTea)" stroke-width="3.2" stroke-linecap="round" opacity="0"/>
+              </g>
+
+              <!-- 头部 -->
+              <g id="c-head">
+                <g id="c-sprout">
+                  <path d="M120 53 Q120 44 119 37" fill="none" stroke="#5fa35c" stroke-width="3" stroke-linecap="round"/>
+                  <g id="c-sprout-l">
+                    <path d="M119 39 C110 22 91 19 82 21 C86 37 101 47 119 39 Z" fill="url(#gLeaf)" stroke="#7eb967" stroke-width=".8"/>
+                    <path d="M117 39 Q101 32 86 24" fill="none" stroke="#e6f6c8" stroke-width="1" opacity=".8"/>
+                  </g>
+                  <g id="c-sprout-r">
+                    <path d="M121 39 C129 19 146 16 155 18 C151 35 138 46 121 39 Z" fill="url(#gLeaf)" stroke="#7eb967" stroke-width=".8"/>
+                    <path d="M123 39 Q138 29 152 21" fill="none" stroke="#e6f6c8" stroke-width="1" opacity=".8"/>
+                  </g>
+                </g>
+
+                <!-- 后发与耳朵 -->
+                <path d="M120 46 C88 46 70 63 71 90 C70 106 78 120 92 126 L148 126 C162 120 170 106 169 90 C170 63 152 46 120 46 Z" fill="url(#gHair)"/>
+                <path d="M72 79 C64 76 61 68 66 63 C70 68 74 72 79 73 Z" fill="#8ec977"/>
+                <path d="M168 79 C176 76 179 68 174 63 C170 68 166 72 161 73 Z" fill="#8ec977"/>
+                <g id="c-ear-l"><path d="M80 93 C68 85 60 88 62 97 C64 107 74 114 81 111 Z" fill="url(#gEar)" stroke="#77b56c" stroke-width=".8"/><path d="M72 96 Q68 100 74 105" fill="none" stroke="#d5efbe" stroke-width="1.1" opacity=".7"/></g>
+                <g id="c-ear-r"><path d="M160 93 C172 85 180 88 178 97 C176 107 166 114 159 111 Z" fill="url(#gEar)" stroke="#77b56c" stroke-width=".8"/><path d="M168 96 Q172 100 166 105" fill="none" stroke="#d5efbe" stroke-width="1.1" opacity=".7"/></g>
+
+                <!-- 脸与五官 -->
+                <g id="c-face">
+                  <path d="M120 64 C96 64 80 78 80 98 C80 116 96 129 120 129 C144 129 160 116 160 98 C160 78 144 64 120 64 Z" fill="url(#gFace)"/>
+                  <ellipse class="blush" cx="91" cy="110" rx="10" ry="6" fill="url(#gBlush)"/>
+                  <ellipse class="blush" cx="149" cy="110" rx="10" ry="6" fill="url(#gBlush)"/>
+                  <path class="brow" d="M93 85 Q101 81 109 84" fill="none" stroke="#7da876" stroke-width="1.7" stroke-linecap="round" opacity=".65"/>
+                  <path class="brow" d="M131 84 Q139 81 147 85" fill="none" stroke="#7da876" stroke-width="1.7" stroke-linecap="round" opacity=".65"/>
+
+                  <g id="c-eye-l">
+                    <ellipse cx="101" cy="99" rx="9" ry="10" fill="#fffdf7"/>
+                    <g id="c-pupil-l">
+                      <ellipse cx="101" cy="100" rx="7" ry="8.4" fill="url(#gEye)"/>
+                      <ellipse cx="101" cy="101" rx="3.4" ry="4.4" fill="#2d180b"/>
+                      <circle cx="98.2" cy="96" r="2.3" fill="#fff"/>
+                      <circle cx="104" cy="103.5" r="1" fill="#fff" opacity=".85"/>
+                    </g>
+                    <path d="M91 95 Q101 87 111 95" fill="none" stroke="#5d4633" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                  <g id="c-eye-r">
+                    <ellipse cx="139" cy="99" rx="9" ry="10" fill="#fffdf7"/>
+                    <g id="c-pupil-r">
+                      <ellipse cx="139" cy="100" rx="7" ry="8.4" fill="url(#gEye)"/>
+                      <ellipse cx="139" cy="101" rx="3.4" ry="4.4" fill="#2d180b"/>
+                      <circle cx="136.2" cy="96" r="2.3" fill="#fff"/>
+                      <circle cx="142" cy="103.5" r="1" fill="#fff" opacity=".85"/>
+                    </g>
+                    <path d="M129 95 Q139 87 149 95" fill="none" stroke="#5d4633" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+
+                  <ellipse cx="120" cy="108" rx="2.4" ry="1.6" fill="#f4fbe9" opacity=".85"/>
+                  <g id="c-mouth">
+                    <path id="m-smile" d="M113 115 Q120 121 127 115" fill="none" stroke="#7a5a42" stroke-width="1.8" stroke-linecap="round"/>
+                    <path id="m-open" d="M111 114 Q120 126 129 114 Q120 117 111 114 Z" fill="#9d5d4c" stroke="#7a5a42" stroke-width="1.2"/>
+                    <ellipse id="m-o" cx="120" cy="117" rx="3.4" ry="4.4" fill="#9d5d4c" stroke="#7a5a42" stroke-width="1.2"/>
+                    <path id="m-small" d="M116 117 Q120 119 124 117" fill="none" stroke="#7a5a42" stroke-width="1.6" stroke-linecap="round"/>
+                    <path id="m-sleep" d="M116 117 Q120 120 124 117" fill="none" stroke="#7a5a42" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <!-- 刘海与小花 -->
+                <g id="c-hair-front">
+                  <path d="M78 91 C73 66 92 50 120 50 C148 50 167 66 162 91 C154 84 150 76 146 72 C144 84 136 90 128 92 C126 80 122 74 118 70 C114 82 108 90 100 92 C96 82 90 76 86 74 C84 82 80 88 78 91 Z" fill="url(#gHair)"/>
+                  <path d="M98 58 Q118 52 138 58" fill="none" stroke="#e2f6c4" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                  <g transform="translate(93,65)">
+                    <path d="M-8 4 Q-13 -1 -9 -5 Q-4 -4 -4 1 Z" fill="#9ad07e"/>
+                    <g fill="#fffdf4" stroke="#e7dcc0" stroke-width=".5">
+                      <ellipse cx="0" cy="-4" rx="2.3" ry="3.4"/><ellipse cx="3.8" cy="-1.2" rx="2.3" ry="3.4" transform="rotate(72 3.8 -1.2)"/>
+                      <ellipse cx="2.4" cy="3.2" rx="2.3" ry="3.4" transform="rotate(144 2.4 3.2)"/><ellipse cx="-2.4" cy="3.2" rx="2.3" ry="3.4" transform="rotate(216 -2.4 3.2)"/>
+                      <ellipse cx="-3.8" cy="-1.2" rx="2.3" ry="3.4" transform="rotate(288 -3.8 -1.2)"/>
+                    </g>
+                    <circle cx="0" cy="0" r="1.8" fill="#f0d27a"/>
+                  </g>
+                  <g transform="translate(147,65)">
+                    <path d="M8 4 Q13 -1 9 -5 Q4 -4 4 1 Z" fill="#9ad07e"/>
+                    <g fill="#fffdf4" stroke="#e7dcc0" stroke-width=".5">
+                      <ellipse cx="0" cy="-4" rx="2.3" ry="3.4"/><ellipse cx="3.8" cy="-1.2" rx="2.3" ry="3.4" transform="rotate(72 3.8 -1.2)"/>
+                      <ellipse cx="2.4" cy="3.2" rx="2.3" ry="3.4" transform="rotate(144 2.4 3.2)"/><ellipse cx="-2.4" cy="3.2" rx="2.3" ry="3.4" transform="rotate(216 -2.4 3.2)"/>
+                      <ellipse cx="-3.8" cy="-1.2" rx="2.3" ry="3.4" transform="rotate(288 -3.8 -1.2)"/>
+                    </g>
+                    <circle cx="0" cy="0" r="1.8" fill="#f0d27a"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- 双臂置于最前层：招手、托腮、捂脸都能完整看见 -->
+              <g id="c-arm-l">
+                <path d="M87 132 C72 136 68 153 75 165 C81 173 93 173 101 166 L97 144 Z" fill="url(#gCoat)"/>
+                <path d="M78 154 Q88 162 100 158 L102 166 Q89 173 77 164 Z" fill="#f6eedb" stroke="#e0cfa9" stroke-width=".8"/>
+                <path d="M84 160 Q87 164 90 162" fill="none" stroke="#a6c18c" stroke-width="1"/>
+                <ellipse id="c-hand-l" cx="104" cy="159" rx="9.5" ry="7.5" fill="url(#gHand)"/>
+                <path d="M100 156 Q104 154 108 156" fill="none" stroke="#d6f0cb" stroke-width="1" opacity=".7"/>
+              </g>
+              <g id="c-arm-r">
+                <path d="M153 132 C168 136 172 153 165 165 C159 173 147 173 139 166 L143 144 Z" fill="url(#gCoat)"/>
+                <path d="M162 154 Q152 162 140 158 L138 166 Q151 173 163 164 Z" fill="#f6eedb" stroke="#e0cfa9" stroke-width=".8"/>
+                <path d="M156 160 Q153 164 150 162" fill="none" stroke="#a6c18c" stroke-width="1"/>
+                <ellipse id="c-hand-r" cx="136" cy="159" rx="9.5" ry="7.5" fill="url(#gHand)"/>
+                <path d="M132 156 Q136 154 140 156" fill="none" stroke="#d6f0cb" stroke-width="1" opacity=".7"/>
+              </g>
+            </g>
+          </svg>
+          <div class="steam" id="steam"><i></i><i></i><i></i></div>
+          <div class="zzz" id="zzz" aria-hidden="true">z Z z</div>
+          <div class="pet-hint" id="pet-hint" aria-hidden="true"></div>
+        </div>
+        <div class="particles" id="particles" aria-hidden="true"></div>
+        <div class="stage-caption" id="stage-caption"><span class="mood-dot"></span><span id="mascot-bubble">点点我、摸摸头，或者请我喝盏茶呀～</span></div>
+        <div class="act-bar" id="act-bar">
+          <button class="act-btn" data-mascot-act="pet">摸摸头</button>
+          <button class="act-btn" data-mascot-act="feed">请喝茶</button>
+          <button class="act-btn" data-mascot-act="wave">招招手</button>
+          <button class="act-btn" data-mascot-act="nap">打个盹</button>
+          <button class="act-btn" data-mascot-act="more">更多动作</button>
+        </div>
+      </section>
+      <div class="feed-sheet hidden" id="feed-sheet">
+        <div class="feed-title">请茶小灵喝一盏…</div>
+        <div class="feed-options" id="feed-options"></div>
+        <button class="feed-close" id="feed-close">先不啦</button>
+      </div>
+      <div class="feed-sheet act-sheet hidden" id="act-sheet">
+        <div class="feed-title">茶小灵的动作簿</div>
+        <div class="feed-options act-options" id="act-options"></div>
+        <button class="feed-close" id="act-close">收起</button>
+      </div>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-list" id="chat-list"></div>
+      </div>
+
+      <div class="composer">
+        <div class="topics" id="topics"></div>
+        <div class="input-row">
+          <div class="input-box">
+            <textarea id="input" rows="1" placeholder="问问茶小灵，比如：龙井怎么泡？" aria-label="输入对话内容"></textarea>
+            <button class="mic-btn" id="btn-mic" title="语音输入">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+            </button>
+          </div>
+          <button class="send-btn" id="btn-send" title="发送">
+            <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 茶典页 -->
+    <main class="screen hidden" id="screen-atlas">
+      <div class="page-head">
+        <h3>茶典 · 一叶知味</h3>
+        <p>按发酵程度寻茶，点开任意一味，茶小灵为你细说</p>
+      </div>
+      <div class="atlas-scroll">
+        <div class="filter-row" id="atlas-filters"></div>
+        <div id="atlas-content"></div>
+      </div>
+    </main>
+
+    <!-- 泡茶计时页 -->
+    <main class="screen hidden" id="screen-timer">
+      <div class="page-head">
+        <h3>泡茶 · 一盏茶时</h3>
+        <p>选好茶，交给茶小灵看火候</p>
+      </div>
+      <div class="atlas-scroll timer-page">
+        <div class="timer-select">
+          <label for="timer-tea">选择茶品</label>
+          <select id="timer-tea"></select>
+        </div>
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 200 200">
+            <circle class="bg" cx="100" cy="100" r="88"></circle>
+            <circle class="fg" id="timer-fg" cx="100" cy="100" r="88" stroke-dasharray="552.92" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="timer-center">
+            <div class="timer-time" id="timer-time">01:30</div>
+            <div class="timer-label" id="timer-label">静候茶汤</div>
+          </div>
+        </div>
+        <div class="timer-params">
+          <div class="timer-param"><label>水温</label><b id="timer-temp">80–85℃</b></div>
+          <div class="timer-param"><label>投茶</label><b id="timer-ratio">3g / 150ml</b></div>
+          <div class="timer-param"><label>器具</label><b id="timer-vessel">玻璃杯</b></div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn-primary" id="btn-timer-toggle">开始冲泡</button>
+          <button class="btn-secondary" id="btn-timer-reset">重置</button>
+        </div>
+        <p class="timer-note" id="timer-tip">出汤后趁热闻香，稍晾再入口，回甘更清晰。</p>
+      </div>
+    </main>
+
+    <!-- 茶小灵档案页 -->
+    <main class="screen hidden" id="screen-me">
+      <div class="page-head">
+        <h3>茶小灵</h3>
+        <p>一芽一叶间的茶事小友</p>
+      </div>
+      <div class="me-scroll" id="me-content"></div>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="tabbar" id="tabbar">
+      <button class="tab active" data-tab="chat">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L3 21l1.8-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h7"/></svg>
+        <span>对话</span>
+      </button>
+      <button class="tab" data-tab="atlas">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+        <span>茶典</span>
+      </button>
+      <button class="tab" data-tab="timer">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg>
+        <span>泡茶</span>
+      </button>
+      <button class="tab" data-tab="me">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>小灵</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="tea-data.js"></script>
+  <script src="tea-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
